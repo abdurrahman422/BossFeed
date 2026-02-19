@@ -1,0 +1,153 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #333;
+}
+
+
+/* ===== HEADER ===== */
+header {
+  background: #111;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+}
+.logo span {
+  color: #ff0000;
+}
+
+/* NAVIGATION */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+nav ul li {
+  position: relative;
+}
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  padding: 10px 15px;
+  display: block;
+  transition: 0.3s;
+}
+nav ul li a:hover {
+  color: #00b894;
+  border-bottom: 2px solid #00b894;
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: #e74c3c;
+  min-width: 180px;
+  top: 100%;
+  left: 0;
+  border-radius: 4px;
+}
+.dropdown-menu li a {
+  color: white;
+  padding: 10px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.dropdown-menu li a:hover {
+  background: rgba(0,0,0,0.1);
+}
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #0073e6;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 25px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.btn:hover {
+  background: #005bb5;
+}
+
+/* PAGE HEADER */
+.page-header {
+  background-color: #000;
+  color: #fff;
+  padding: 50px 40px;
+}
+.page-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.page-header p {
+  font-size: 16px;
+}
+
+.contact {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: center;
+  padding: 50px 20px;
+  gap: 50px;
+}
+
+.contact-box {
+  flex: 1;
+  max-width: 300px;
+}
+
+.contact-box i {
+  font-size: 40px;
+  color: #006400; /* dark green */
+  margin-bottom: 10px;
+}
+
+.contact-box h3 {
+  font-size: 20px;
+  color: #006400;
+  margin: 10px 0;
+  text-transform: lowercase;
+}
+
+.contact-box p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.contact-box a {
+  color: #006400;
+  text-decoration: none;
+}
+
+.contact-box a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact {
+    flex-direction: column;
+    align-items: center;
+  }
+}

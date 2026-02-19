@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Footer Example</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Logo -->
+      <div class="footer-logo">
+        <h2><span class="logo-red">Astha</span></h2>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-links">
+        <h4>Our Network</h4>
+        <ul>
+          <li><a href="#" onclick="showInfo('plant')">Manufacturing Plant</a></li>
+          <li><a href="#" onclick="showInfo('depots')">Depots</a></li>
+          <li><a href="#" onclick="showInfo('dealers')">Find a Dealers</a></li>
+          <li><a href="#" onclick="showInfo('become')">Become a Dealer</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Media</h4>
+        <ul>
+          <li><a href="#" onclick="showInfo('news')">News & Events</a></li>
+          <li><a href="#" onclick="showInfo('gallery')">Gallery</a></li>
+          <li><a href="#" onclick="showInfo('faq')">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Career</h4>
+        <ul>
+          <li><a href="#" onclick="showInfo('career')">Career</a></li>
+          <li><a href="#" onclick="showInfo('blog')">Blog</a></li>
+          <li><a href="#" onclick="showInfo('contact')">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-contact">
+        <h4>Contacts</h4>
+        <p>House: 03, Road No: 26, Sector: 7<br>Uttara, Dhaka-1230</p>
+
+        <h4>Phone</h4>
+        <p>48957961, 48957962, 48957963</p>
+
+        <a href="mailto:info@asthafeed.com" class="email">info@asthafeed.com</a>
+      </div>
+    </div>
+
+    <!-- Info box (appears when user clicks a link) -->
+    <div id="info-box" class="info-box">
+      <p id="info-text">Click a link above to see details.</p>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <p>© Copyright Astha Feed || Developed by <a href="#">3DEVs IT Ltd.</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

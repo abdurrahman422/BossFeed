@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: black; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .container { background: #1a1a1a; padding: 40px; border-radius: 15px; width: 400px; box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+    h2 { text-align: center; margin-bottom: 30px; letter-spacing: 1px; }
+    .tab-buttons { display: flex; justify-content: space-between; margin-bottom: 20px; }
+    .tab-buttons button { flex: 1; padding: 12px 0; background: #333; color: white; border: none; cursor: pointer; font-weight: bold; border-radius: 8px; margin: 0 5px; transition: 0.3s; }
+    .tab-buttons button.active { background: white; color: black; }
+    form { display: none; flex-direction: column; }
+    form.active { display: flex; }
+    input { padding: 12px; margin: 10px 0; border-radius: 8px; border: none; background: #222; color: white; font-size: 16px; transition: 0.3s; }
+    input:focus { outline: none; background: #333; box-shadow: 0 0 5px white; }
+    .submit { background: white; color: black; font-weight: bold; cursor: pointer; transition: 0.3s; border-radius: 8px; margin-top: 20px; padding: 16px; font-size: 18px; }
+    .submit:hover { background: #e1e1e1; }
+    .company-number { background: #222; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 16px; text-align: center; color: #00bfff; }
+    #msg { margin-top: 10px; color: #ff4d4d; font-weight: bold; min-height: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Payment Details</h2>
+
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="showForm('bkash')">bKash</button>
+      <button class="tab-btn" onclick="showForm('card')">Card Payment</button>
+    </div>
+
+    <!-- bKash Form -->
+    <form id="bkashForm" class="active">
+      <div class="company-number">Company bKash Number: 01715170996</div>
+      <input type="text" id="bkashName" placeholder="Name" required>
+      <input type="text" id="bkashPhone" placeholder="bKash Phone Number" required>
+      <input type="text" id="bkashTxn" placeholder="Transaction ID" required>
+      <button type="button" class="submit" onclick="submitBkash()">Pay with bKash</button>
+      <p id="msgBkash"></p>
+    </form>
+
+    <!-- Card Form -->
+    <form id="cardForm">
+      <input type="text" id="cardName" placeholder="Card Holder Name" required>
+      <input type="text" id="cardNumber" placeholder="Card Number" required>
+      <input type="text" id="cardExpiry" placeholder="Expiry Date (MM/YY)" required>
+      <input type="text" id="cardCVC" placeholder="CVC" required>
+      <button type="button" class="submit" onclick="submitCard()">Pay with Card</button>
+      <p id="msgCard"></p>
+    </form>
+  </div>
+
+  <script>
+    function showForm(form) {
+      document.getElementById('bkashForm').classList.remove('active');
+      document.getElementById('cardForm').classList.remove('active');
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      if(form === 'bkash') {
+        document.getElementById('bkashForm').classList.add('active');
+        document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+      } else {
+        document.getElementById('cardForm').classList.add('active');
+        document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+      }
+    }
+
+    function submitBkash() {
+      const name = document.getElementById('bkashName').value.trim();
+      const phone = document.getElementById('bkashPhone').value.trim();
+      const txn = document.getElementById('bkashTxn').value.trim();
+
+      if(!name || !phone || !txn) {
+        document.getElementById('msgBkash').innerText = "Please fill all fields!";
+        return;
+      }
+
+      alert("bKash Payment Successful!");
+      window.location.href = "index.html";
+    }
+
+    function submitCard() {
+      const name = document.getElementById('cardName').value.trim();
+      const number = document.getElementById('cardNumber').value.trim();
+      const expiry = document.getElementById('cardExpiry').value.trim();
+      const cvc = document.getElementById('cardCVC').value.trim();
+
+      if(!name || !number || !expiry || !cvc) {
+        document.getElementById('msgCard').innerText = "Please fill all fields!";
+        return;
+      }
+
+      alert("Card Payment Successful!");
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
+
+
+

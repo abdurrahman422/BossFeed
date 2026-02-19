@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — BDFeed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/page-variants.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+</head>
+<body class="page-login">
+
+  <section class="auth-wrap">
+    <div class="auth-card" data-aos="zoom-out">
+      <h2>Welcome back</h2>
+      <p class="auth-desc">Sign in to continue shopping premium nutrition.</p>
+      <div class="form-group">
+        <input class="input" type="text" id="username" placeholder="Email or username" autocomplete="username" required>
+        <input class="input" type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+      </div>
+      <div class="auth-actions">
+        <button class="btn btn-glow" id="loginBtn">Login</button>
+        <a class="btn btn-ghost" href="../services.html">Browse Products</a>
+      </div>
+      <p id="msg" class="auth-meta"></p>
+      <p class="auth-meta">New here? <a href="create-account.html">Create an account</a></p>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.AOS) AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic' });
+      const msg = document.getElementById('msg');
+      const btn = document.getElementById('loginBtn');
+      btn?.addEventListener('click', () => {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const storedUsername = localStorage.getItem('username');
+        const storedPassword = localStorage.getItem('password');
+        if(username === storedUsername && password === storedPassword) {
+          if (window.gsap) gsap.to(btn, { duration: 0.25, y: -2, boxShadow: '0 12px 28px rgba(0,162,255,0.25)' });
+          localStorage.setItem('isLoggedIn','true');
+          window.location.href = '../profile.html';
+        } else {
+          msg.textContent = 'Invalid username or password.';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+

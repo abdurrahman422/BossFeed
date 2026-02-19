@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — BDFeed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/page-variants.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+</head>
+<body class="page-login">
+
+  <section class="auth-wrap">
+    <div class="auth-card" data-aos="zoom-out">
+      <h2>Create Account</h2>
+      <p class="auth-desc">Join BDFeed to access premium offers.</p>
+      <div class="form-group">
+        <input class="input" type="text" id="username" placeholder="Username or Email" autocomplete="username" required>
+        <input class="input" type="password" id="password" placeholder="Password" autocomplete="new-password" required>
+        <input class="input" type="password" id="repeatPassword" placeholder="Repeat Password" autocomplete="new-password" required>
+      </div>
+      <div class="auth-actions">
+        <button class="btn btn-glow" id="createBtn">Create Account</button>
+        <a class="btn btn-ghost" href="../services.html">Browse Products</a>
+      </div>
+      <p id="msg" class="auth-meta"></p>
+      <p class="auth-meta">Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.AOS) AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic' });
+      const msg = document.getElementById('msg');
+      const btn = document.getElementById('createBtn');
+      btn?.addEventListener('click', () => {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const repeatPassword = document.getElementById('repeatPassword').value.trim();
+        if(!username || !password || !repeatPassword) { msg.textContent = 'Please fill in all fields.'; return; }
+        if(password !== repeatPassword) { msg.textContent = 'Passwords do not match!'; return; }
+        localStorage.setItem('username', username);
+        localStorage.setItem('password', password);
+        localStorage.setItem('isLoggedIn','true');
+        window.location.href = '../profile.html';
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+

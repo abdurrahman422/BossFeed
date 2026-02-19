@@ -1,0 +1,136 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: #000; /* black background */
+  padding: 20px;
+  color: #fff; /* default text white */
+}
+
+/* ===== CART CONTAINER ===== */
+.cart-container {
+  display: flex;
+  flex-direction: column; /* stack items vertically */
+  align-items: center;
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ===== CART ITEMS ===== */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* ===== SINGLE CART ITEM ===== */
+.cart-item {
+  display: flex;
+  align-items: center; /* image left, text right */
+  background: #1a1a1a; /* dark gray card */
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s;
+}
+
+.cart-item:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== PRODUCT IMAGE ===== */
+.cart-item img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-right: 25px;
+}
+
+/* ===== PRODUCT DETAILS ===== */
+.item-details {
+  flex: 1;
+}
+
+.item-details h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #fff; /* white text */
+}
+
+.price {
+  font-size: 20px;
+  color: #ffd814; /* yellowish price */
+  margin-bottom: 12px;
+}
+
+/* ===== QUANTITY & ACTIONS ===== */
+.actions {
+  margin-top: 10px;
+}
+
+.qty-select {
+  padding: 6px 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #fff; /* white border */
+  background: #000; /* black background */
+  color: #fff; /* white text */
+}
+
+/* ===== CART SUMMARY ===== */
+.cart-summary {
+  background: #1a1a1a; /* dark gray card */
+  padding: 25px 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+}
+
+.cart-summary h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.cart-summary p {
+  font-size: 20px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #ffd814; /* yellowish total */
+}
+
+/* ===== CHECKOUT BUTTON ===== */
+.checkout-btn {
+  background: #ffd814;
+  border: none;
+  padding: 14px;
+  width: 100%;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.3s;
+  color: #000; /* black text on yellow */
+}
+
+.checkout-btn:hover {
+  background: #f7ca00;
+}
+
+h2 {
+  text-align: center;
+  color: #fff; /* optional: white text on black background */
+  margin-bottom: 20px; /* spacing below the heading */
+  font-size: 28px; /* bigger font size for emphasis */
+  font-weight: bold;
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — BDFeed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/page-variants.css">
+</head>
+<body class="page-login">
+  <header>
+    <div class="logo">BD<span>Feed</span></div>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="#">About ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./services.html">Products</a></li>
+            <li><a href="./community.html">Our Committees</a></li>
+            <li><a href="./glance.html">At a Glance</a></li>
+          </ul>
+        </li>
+        <li><a href="./blog.html">News & Events</a></li>
+        <li><a href="./cart.html">Cart</a></li>
+      </ul>
+    </nav>
+    <a href="#" id="logoutBtn" class="btn1">Logout</a>
+  </header>
+
+  <section class="page-header" data-aos="fade-down">
+    <h1>Your Profile</h1>
+    <p>Manage orders, payments and delivery status.</p>
+  </section>
+
+  <section class="product-grid" data-aos="fade-up">
+    <div class="container">
+      <div class="products">
+        <article class="product-card">
+          <div class="product-body">
+            <div class="product-title">Products</div>
+            <div class="product-meta">Browse our premium lines</div>
+            <div class="profile-toolbar">
+              <label>Layout</label>
+              <select class="variant-select">
+                <option value="default">Cards</option>
+                <option value="grid">Grid</option>
+                <option value="list">List</option>
+              </select>
+            </div>
+            <div class="profile-section" data-variants="products"></div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-body">
+            <div class="product-title">Order Status</div>
+            <div class="product-meta">Latest orders and progress</div>
+            <div class="profile-toolbar">
+              <label>Layout</label>
+              <select class="variant-select">
+                <option value="default">Cards</option>
+                <option value="timeline">Timeline</option>
+                <option value="table">Table</option>
+              </select>
+            </div>
+            <div class="profile-section" data-variants="orders"></div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-body">
+            <div class="product-title">Billing Amount</div>
+            <div class="product-meta">Detailed invoice summary</div>
+            <div class="profile-toolbar">
+              <label>Layout</label>
+              <select class="variant-select">
+                <option value="invoice">Invoice</option>
+                <option value="card">Card</option>
+                <option value="compact">Compact</option>
+              </select>
+            </div>
+            <div class="profile-section" data-variants="billing"></div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-body">
+            <div class="product-title">Payment</div>
+            <div class="product-meta">Methods and last payment</div>
+            <div class="profile-toolbar">
+              <label>Layout</label>
+              <select class="variant-select">
+                <option value="default">Default</option>
+                <option value="cards">Cards</option>
+                <option value="stack">Stack</option>
+              </select>
+            </div>
+            <div class="profile-section" data-variants="payment"></div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-body">
+            <div class="product-title">Delivery Status</div>
+            <div class="product-meta">Processing / Track</div>
+            <div class="profile-toolbar">
+              <label>Layout</label>
+              <select class="variant-select">
+                <option value="wide">Wide</option>
+                <option value="rows">Rows</option>
+                <option value="default">Default</option>
+              </select>
+            </div>
+            <div class="profile-section" data-variants="delivery"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="notice" id="orders" data-aos="fade-up">
+    <div class="container">
+      <div style="display:flex; align-items:end; justify-content:space-between; gap:12px;">
+        <div>
+          <h2>Your Orders</h2>
+          <p class="auth-meta">Latest orders and progress</p>
+        </div>
+        <div>
+          <a class="btn btn-glow" href="./services.html">New Order</a>
+        </div>
+      </div>
+      <div id="ordersList" class="notice-list" style="grid-template-columns: 1fr;"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <h4>BDFeed</h4>
+        <p>Premium animal nutrition backed by research and technology.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./services.html">Products</a></li>
+          <li><a href="./community.html">Committees</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="./poultry.html">Poultry</a></li>
+          <li><a href="./cattle.html">Cattle</a></li>
+          <li><a href="./fish.html">Fish</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="./customer.html">Support & Services</a></li>
+          <li><a href="mailto:info@asthafeed.com">info@asthafeed.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© BDFeed. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="../assets/js/profile.js"></script>
+  <script>
+    function requireAuth(){
+      if(localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.href = './login/login.html';
+      }
+    }
+    function renderOrders(){
+      const el = document.getElementById('ordersList');
+      const orders = JSON.parse(localStorage.getItem('bdfeed_orders') || '[]');
+      if(!orders.length){ el.innerHTML = '<p style="color:#aeb7c3">No orders yet.</p>'; return; }
+      const last = orders[0];
+      document.getElementById('billingAmount').textContent = `৳${(last.total||0).toFixed(2)}`;
+      document.getElementById('deliveryStatus').textContent = last.deliveryStatus || 'Processing';
+      el.innerHTML = orders.map(o => `
+        <article class="notice-card">
+          <div class="badge">${o.id} · ${new Date(o.at).toLocaleString()}</div>
+          <h3>${o.method?.toUpperCase() || 'Payment'}</h3>
+          <p style="margin-top:6px; color:#aeb7c3;">${o.items.length} items · Total: ৳${(o.total||0).toFixed(2)} · Status: ${o.deliveryStatus}</p>
+        </article>
+      `).join('');
+    }
+    document.addEventListener('DOMContentLoaded', ()=>{
+      requireAuth();
+      if(window.AOS) AOS.init({ duration: 700, once: true });
+      renderOrders();
+      document.getElementById('logoutBtn')?.addEventListener('click', (e)=>{
+        e.preventDefault(); localStorage.removeItem('isLoggedIn'); window.location.href = '../index.html';
+      });
+    });
+  </script>
+</body>
+</html>
+
+

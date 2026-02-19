@@ -1,0 +1,25 @@
+# Admin Panel Security
+# Protect admin directory
+
+# Deny direct access to sensitive files
+<FilesMatch "\.(php|sql|log|ini)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Force HTTPS in production
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect against XSS
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+

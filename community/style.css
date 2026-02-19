@@ -1,0 +1,141 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+  background: #f9f9f9;
+  line-height: 1.7;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: #111;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+}
+.logo span {
+  color: #ff0000;
+}
+
+/* NAVIGATION */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+nav ul li {
+  position: relative;
+}
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  padding: 10px 15px;
+  display: block;
+  transition: 0.3s;
+}
+nav ul li a:hover {
+  color: #00b894;
+  border-bottom: 2px solid #00b894;
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: #e74c3c;
+  min-width: 180px;
+  top: 100%;
+  left: 0;
+  border-radius: 4px;
+}
+.dropdown-menu li a {
+  color: white;
+  padding: 10px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.dropdown-menu li a:hover {
+  background: rgba(0,0,0,0.1);
+}
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #0073e6;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 25px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.btn:hover {
+  background: #005bb5;
+}
+
+/* PAGE HEADER */
+.page-header {
+  background-color: #000;
+  color: #fff;
+  padding: 50px 40px;
+}
+.page-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.page-header p {
+  font-size: 16px;
+}
+
+/* Content area - equal spacing left & right */
+.glance-content {
+  background: #fff;
+  padding: 50px 20%;   /* equal space on left & right */
+}
+
+.glance-content p {
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: #555;
+  text-align: justify;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .glance-content {
+    padding: 30px 20px; /* smaller padding on small screens */
+  }
+
+  .glance-banner h1 {
+    font-size: 22px;
+  }
+
+  .glance-banner p {
+    font-size: 12px;
+  }
+
+  .glance-content p {
+    font-size: 13px;
+  }
+}

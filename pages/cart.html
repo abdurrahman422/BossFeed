@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — BDFeed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/page-variants.css">
+</head>
+<body class="page-cart">
+  <header>
+    <div class="logo">BD<span>Feed</span></div>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="#">About ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./services.html">Products</a></li>
+            <li><a href="./community.html">Our Committees</a></li>
+            <li><a href="./glance.html">At a Glance</a></li>
+          </ul>
+        </li>
+        <li><a href="./blog.html">News & Events</a></li>
+        <li><a href="./login/login.html">Login</a></li>
+      </ul>
+    </nav>
+    <a href="./customer.html" class="btn1">Support & Services</a>
+  </header>
+
+  <section class="page-header" data-aos="fade-down">
+    <h1>Your Cart</h1>
+    <p>Review items and proceed to checkout.</p>
+  </section>
+
+  <section class="cart-layout" data-aos="fade-up">
+    <div class="container">
+      <div>
+        <h2 style="margin-bottom:10px;">Items</h2>
+        <div id="cartItems" class="cart-items"></div>
+        <div style="margin-top:16px; display:flex; gap:10px;">
+          <a class="btn" href="./services.html">Continue Shopping</a>
+          <a class="btn btn-glow" id="checkoutBtn" href="#">Checkout</a>
+        </div>
+      </div>
+      <aside class="order-summary" id="orderSummary">
+        <h3>Order Summary</h3>
+        <div class="summary-line"><span>Subtotal</span><span>৳0.00</span></div>
+        <div class="summary-line"><span>Tax</span><span>৳0.00</span></div>
+        <div class="summary-line"><span>Shipping</span><span>৳0.00</span></div>
+        <div class="summary-total"><span>Total</span><span>৳0.00</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true" role="dialog">
+    <div class="modal-card" data-aos="zoom-in">
+      <div class="modal-header">
+        <h3>Checkout</h3>
+        <button class="btn cta-secondary" id="closeCheckout">Close</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="pay-option"><label><input type="radio" name="pay" value="bkash" checked> bKash Payment</label><p class="auth-meta">Pay securely via bKash.</p></div>
+          <div class="pay-option" style="margin-top:8px;"><label><input type="radio" name="pay" value="card"> Card Payment</label><p class="auth-meta">Visa, MasterCard, Amex.</p></div>
+        </div>
+        <div class="modal-summary">
+          <h4 style="margin-bottom:8px;">Order Summary</h4>
+          <div id="modalItems" style="max-height:200px; overflow:auto; display:grid; gap:6px;"></div>
+          <div class="summary-line"><span>Subtotal</span><span id="mSub">৳0.00</span></div>
+          <div class="summary-line"><span>Tax</span><span id="mTax">৳0.00</span></div>
+          <div class="summary-line"><span>Shipping</span><span id="mShip">৳0.00</span></div>
+          <div class="summary-total"><span>Total</span><span id="mTotal">৳0.00</span></div>
+          <div class="modal-actions">
+            <button class="btn" id="cancelCheckout">Cancel</button>
+            <button class="btn btn-glow" id="payNow">Pay Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <h4>BDFeed</h4>
+        <p>Premium animal nutrition backed by research and technology.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./services.html">Products</a></li>
+          <li><a href="./community.html">Committees</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="./poultry.html">Poultry</a></li>
+          <li><a href="./cattle.html">Cattle</a></li>
+          <li><a href="./fish.html">Fish</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="./customer.html">Support & Services</a></li>
+          <li><a href="mailto:info@asthafeed.com">info@asthafeed.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© BDFeed. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script>
+    (function(){
+      const modal = document.getElementById('checkoutModal');
+      const open = document.getElementById('checkoutBtn');
+      const close = document.getElementById('closeCheckout');
+      const cancel = document.getElementById('cancelCheckout');
+      function openModal(){ modal.classList.add('open'); renderModalSummary(); }
+      function closeModal(){ modal.classList.remove('open'); }
+      open?.addEventListener('click', (e)=>{ e.preventDefault(); openModal(); });
+      close?.addEventListener('click', closeModal);
+      cancel?.addEventListener('click', closeModal);
+
+      function renderModalSummary(){
+        const items = (window.BDCart && window.BDCart.readCart()) || [];
+        const itemsEl = document.getElementById('modalItems');
+        itemsEl.innerHTML = items.map(i => `<div style="display:flex; justify-content:space-between; color:#aeb7c3;"><span>${i.name} × ${i.qty}</span><span>৳${(i.price*i.qty).toFixed(2)}</span></div>`).join('');
+        const sub = items.reduce((s,i)=>s+i.price*i.qty,0);
+        const tax = sub*0.07; const ship = sub>60?0:4.99; const tot=sub+tax+ship;
+        document.getElementById('mSub').textContent = `৳${sub.toFixed(2)}`;
+        document.getElementById('mTax').textContent = `৳${tax.toFixed(2)}`;
+        document.getElementById('mShip').textContent = `৳${ship.toFixed(2)}`;
+        document.getElementById('mTotal').textContent = `৳${tot.toFixed(2)}`;
+      }
+
+      document.getElementById('payNow')?.addEventListener('click', ()=>{
+        const method = document.querySelector('input[name="pay"]:checked')?.value || 'bkash';
+        if (window.gsap) gsap.to('#payNow', { duration: 0.2, y: -2, boxShadow: '0 12px 28px rgba(0,162,255,0.25)' });
+        const items = (window.BDCart && window.BDCart.readCart()) || [];
+        const sub = items.reduce((s,i)=>s+i.price*i.qty,0);
+        const tax = sub*0.07; const ship = sub>60?0:4.99; const tot=sub+tax+ship;
+        if (window.BDOrders) window.BDOrders.saveOrder({ items, subtotal: sub, tax, shipping: ship, total: tot, method });
+        localStorage.removeItem('bdfeed_cart_items');
+        alert(`Payment via ${method} successful!`);
+        window.location.href = './profile.html';
+      });
+    })();
+  </script>
+</body>
+</html>
+
+

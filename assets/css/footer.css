@@ -1,0 +1,23 @@
+/* ===== FOOTER ===== */
+.footer { background: #222; color: #ccc; padding: 50px 10%; font-family: 'Segoe UI', Arial, sans-serif; }
+.footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+.footer-logo h2 { color: #fff; font-size: 32px; font-weight: bold; }
+.footer-logo .logo-red { color: white; position: relative; }
+.footer-logo .logo-red::after { content: ""; position: absolute; left: 0; bottom: -5px; width: 100%; height: 4px; background: red; border-radius: 50px; }
+.footer-links h4, .footer-contact h4 { color: #fff; margin-bottom: 10px; font-size: 16px; }
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin-bottom: 6px; }
+.footer-links ul li a { color: #ccc; text-decoration: none; font-size: 14px; }
+.footer-links ul li a:hover { color: #00a04b; }
+.footer-contact p { font-size: 14px; margin-bottom: 8px; }
+.footer-contact .email { display: block; margin-top: 10px; color: #ccc; text-decoration: underline; }
+.footer-contact .email:hover { color: #00a04b; }
+.footer-contact .socials { margin-top: 15px; }
+.footer-contact .socials a { margin-right: 10px; font-size: 18px; text-decoration: none; color: #999; }
+.footer-contact .socials a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid #444; margin-top: 40px; padding-top: 15px; text-align: center; font-size: 13px; color: #999; }
+.footer-bottom a { color: #00a04b; text-decoration: none; }
+.info-box { margin: 20px auto; padding: 15px; background: #333; color: #ddd; border-radius: 8px; max-width: 600px; text-align: center; display: none; }
+
+
+

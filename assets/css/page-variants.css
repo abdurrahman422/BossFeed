@@ -1,0 +1,127 @@
+/* ========================================
+   PAGE VARIANTS - PREMIUM THEME
+   Deep Blue + Gold Accents
+   ======================================== */
+
+/* Home */
+.page-home {
+  --accent: #4A90E2;
+  --accent-2: #D4AF37;
+}
+
+.page-home .hero {
+  background: 
+    radial-gradient(ellipse 1400px 700px at 10% -20%, rgba(27, 58, 107, 0.5), transparent 60%),
+    radial-gradient(ellipse 1200px 600px at 90% 80%, rgba(212, 175, 55, 0.25), transparent 60%),
+    var(--bg-primary);
+}
+
+/* About */
+.page-about {
+  --accent: #6BB6FF;
+  --accent-2: #F4D03F;
+  background-image: 
+    radial-gradient(ellipse 900px 500px at -10% 0%, rgba(107, 182, 255, 0.15), transparent 60%),
+    radial-gradient(ellipse 700px 400px at 110% 10%, rgba(244, 208, 63, 0.12), transparent 60%);
+}
+
+.page-about .page-header {
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, transparent 100%);
+}
+
+/* Products overview */
+.page-products {
+  --accent: #4A90E2;
+  --accent-2: #D4AF37;
+}
+
+.page-products .product-grid {
+  background: var(--bg-secondary);
+}
+
+.page-products .product-card:hover {
+  box-shadow: var(--shadow-lg), var(--glow-gold);
+}
+
+/* Category: Poultry */
+.page-poultry {
+  --accent: #F4D03F;
+  --accent-2: #D4AF37;
+}
+
+.page-poultry .page-header {
+  background: linear-gradient(180deg, rgba(27, 20, 10, 0.9) 0%, transparent 100%);
+}
+
+/* Category: Cattle */
+.page-cattle {
+  --accent: #6BB6FF;
+  --accent-2: #D4AF37;
+}
+
+.page-cattle .page-header {
+  background: linear-gradient(180deg, rgba(10, 20, 15, 0.9) 0%, transparent 100%);
+}
+
+/* Category: Fish */
+.page-fish {
+  --accent: #4A90E2;
+  --accent-2: #6BB6FF;
+}
+
+.page-fish .page-header {
+  background: linear-gradient(180deg, rgba(10, 20, 30, 0.9) 0%, transparent 100%);
+}
+
+/* Contact/Support */
+.page-contact {
+  --accent: #6BB6FF;
+  --accent-2: #F4D03F;
+}
+
+.page-contact .page-header {
+  background: linear-gradient(180deg, rgba(20, 15, 30, 0.9) 0%, transparent 100%);
+}
+
+/* Cart */
+.page-cart {
+  --accent: #D4AF37;
+  --accent-2: #F4D03F;
+}
+
+.page-cart .page-header {
+  background: linear-gradient(180deg, rgba(30, 15, 20, 0.9) 0%, transparent 100%);
+}
+
+/* Login */
+.page-login {
+  --accent: #6BB6FF;
+  --accent-2: #4A90E2;
+}
+
+.page-login .page-header {
+  background: linear-gradient(180deg, rgba(15, 18, 35, 0.9) 0%, transparent 100%);
+}
+
+/* Shared accent usage with gold gradients */
+.btn-glow {
+  background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%) !important;
+  box-shadow: var(--shadow-md), 0 0 30px rgba(212, 175, 55, 0.4) !important;
+}
+
+.logo span {
+  background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cta-primary {
+  background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%) !important;
+  box-shadow: var(--shadow-md), 0 0 30px rgba(212, 175, 55, 0.4) !important;
+}
+
+.product-card:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(212, 175, 55, 0.3);
+}

@@ -1,0 +1,220 @@
+/* --- General Styling and Reset --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: #111;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+}
+.logo span {
+  color: #ff0000;
+}
+
+/* NAVIGATION */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+nav ul li {
+  position: relative;
+}
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  padding: 10px 15px;
+  display: block;
+  transition: 0.3s;
+}
+nav ul li a:hover {
+  color: #00b894;
+  border-bottom: 2px solid #00b894;
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: #e74c3c;
+  min-width: 180px;
+  top: 100%;
+  left: 0;
+  border-radius: 4px;
+}
+.dropdown-menu li a {
+  color: white;
+  padding: 10px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.dropdown-menu li a:hover {
+  background: rgba(0,0,0,0.1);
+}
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* BUTTONS */
+.btn1 {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #0073e6;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 25px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+.btn:hover {
+  background: #005bb5;
+}
+
+/* PAGE HEADER */
+.page-header {
+  background-color: #000;
+  color: #fff;
+  padding: 50px 40px;
+}
+.page-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.page-header p {
+  font-size: 16px;
+}
+/* --- Layout Container (CSS Grid for 8 items) --- */
+.news-grid {
+    display: grid;
+    /* Create a responsive column layout: 4 columns on large screens */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; /* Space between grid items */
+    max-width: 1400px;
+    margin: 0 auto; /* Center the grid */
+    padding-top: 30px; 
+}
+
+/* --- Article Card Styling --- */
+.article-card {
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden; 
+}
+
+/* --- Image and Date Tag Container --- */
+.article-image-container {
+    position: relative;
+    width: 100%;
+    height: 180px; /* Adjusted height for smaller cards in a 4-column layout */
+    overflow: hidden;
+}
+
+.article-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+/* --- Date Tag Styling (Red box on the top left) --- */
+.date-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #e53935; /* Red color from image */
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    z-index: 10;
+}
+
+.date-tag .day {
+    display: block;
+    font-size: 20px; /* Slightly smaller for the grid */
+}
+
+.date-tag .month-year {
+    display: block;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+/* --- Content Area Styling --- */
+.article-content {
+    padding: 15px; /* Reduced padding for compact cards */
+    text-align: center;
+}
+
+.article-title {
+    font-size: 18px; /* Reduced font size for grid */
+    font-weight: bold;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 10px;
+    /* Ensure title doesn't wrap excessively */
+    min-height: 40px; 
+}
+
+.article-excerpt {
+    font-size: 13px; /* Reduced font size for grid */
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 0;
+    /* Limit excerpt to a couple of lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+/* Tablet/Medium Screens: 3 Columns */
+@media (max-width: 1100px) {
+    .news-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Small Tablets/Wide Phones: 2 Columns */
+@media (max-width: 768px) {
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 10px;
+    }
+    .article-image-container {
+        height: 150px;
+    }
+}
+
+/* Mobile Screens: 1 Column */
+@media (max-width: 500px) {
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+

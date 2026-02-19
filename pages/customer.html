@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — BDFeed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/page-variants.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="page-contact">
+
+    <!-- ===== MAIN HEADER ===== -->
+  <header>
+    <div class="logo">BD<span>Feed</span></div>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+
+        <li class="dropdown">
+          <a href="#">About ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="./goals.html">Our Goal</a></li>
+            <li><a href="./community.html">Our Committees</a></li>
+            <li><a href="./glance.html">At a Glance</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Products ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="./poultry.html">Poultry Feed</a></li>
+            <li><a href="./fish.html">Fish Feed</a></li>
+            <li><a href="./cattle.html">Cattle Feed</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">Research & Development</a></li>
+        <li><a href="./blog.html">News & Events</a></li>
+        <li><a href="./login/login.html">Login</a></li>
+      </ul>
+    </nav>
+    <a href="./customer.html" class="btn1">Support & Services</a>
+  </header>
+
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="page-header" data-aos="fade-down">
+    <h1>Contact us</h1>
+    <p>BD Feed — Premium animal nutrition backed by research and technology.</p>
+  </section>
+  <section class="contact" data-aos="fade-up">
+    <div class="contact-box">
+      <i class="fa-solid fa-location-dot"></i>
+      <h3>address</h3>
+      <p>House: 03, Road No: 26<br>
+      Sector: 7, Uttara, Dhaka-1230</p>
+    </div>
+
+    <div class="contact-box">
+      <i class="fa-solid fa-phone"></i>
+      <h3>phone</h3>
+      <p>48957961, 48957962, 48957963</p>
+    </div>
+
+    <div class="contact-box">
+      <i class="fa-solid fa-envelope"></i>
+      <h3>e-mail</h3>
+      <p><a href="mailto:info@asthafeed.com">info@asthafeed.com</a></p>
+    </div>
+  </section>
+
+  <section class="contact" style="padding-top:0;" data-aos="fade-up" data-aos-delay="100">
+    <div class="contact-box" style="max-width:520px; width:100%;">
+      <h3>contact form</h3>
+      <form id="contactForm" style="margin-top:10px; text-align:left;">
+        <div style="margin-bottom:10px;">
+          <label>Name</label>
+          <input id="cfName" type="text" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Email</label>
+          <input id="cfEmail" type="email" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Message</label>
+          <textarea id="cfMsg" rows="5" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;"></textarea>
+        </div>
+        <button class="btn1" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>document.addEventListener('DOMContentLoaded',()=>{ if(window.AOS) AOS.init({ duration:700, once:true }); });</script>
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      if(!form) return;
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('cfName').value.trim();
+        const email = document.getElementById('cfEmail').value.trim();
+        const msg = document.getElementById('cfMsg').value.trim();
+        if(!name || !email || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+          alert('Please fill out all fields with a valid email.');
+          return;
+        }
+        const key = 'contactSubmissions';
+        const cur = JSON.parse(localStorage.getItem(key) || '[]');
+        cur.push({ name, email, msg, at: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(cur));
+        form.reset();
+        alert('Thanks! We received your message.');
+      });
+    })();
+  </script>
+
+</body>
+</html>
+
+
+
